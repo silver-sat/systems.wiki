@@ -5,7 +5,7 @@ Welcome to the systems wiki!
     1. Satellite
         1. Avionics
             1. [Hardware](https://github.com/silver-sat/Avionics_Board)
-            1. Software
+            1. [Software](https://github.com/silver-sat/Avionics_Software)
         1. [EPS](https://www.endurosat.com/cubesat-store/cubesat-power-modules/eps-power-module/)
         1. Payload
             1. [Hardware](https://github.com/silver-sat/Payload_Board)
