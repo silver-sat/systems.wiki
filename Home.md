@@ -1,19 +1,22 @@
 Welcome to the systems wiki!
 1. Concept of Operations
+    1. Day in the Life of Silversat
 1. System Architecture
     1. Satellite
         1. Avionics
-            1. Hardware
+            1. [Hardware](https://github.com/silver-sat/Avionics_Board)
             1. Software
-        1. EPS
+        1. [EPS](https://www.endurosat.com/cubesat-store/cubesat-power-modules/eps-power-module/)
         1. Payload
-            1. Hardware
+            1. [Hardware](https://github.com/silver-sat/Payload_Board)
             1. Software
         1. Radio
-            1. Antenna
-            1. Hardware
-            1. Software
+            1. [Antenna](https://www.endurosat.com/cubesat-store/cubesat-antennas/uhf-antenna/)
+            1. [Hardware](https://github.com/silver-sat/Radio_Board)
+            1. [Software](https://github.com/silver-sat/Radio_Software)
         1. Solar Panels
+            1. [X/Y Panels](https://www.endurosat.com/cubesat-store/cubesat-solar-panels/1u-solar-panel-x-y/)
+            1. [Z+ Panel](https://www.endurosat.com/cubesat-store/cubesat-solar-panels/1u-solar-panel-z/)
     1. Ground Station
         1. Hardware
         1. GNU Radio Receiver
