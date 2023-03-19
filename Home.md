@@ -26,6 +26,7 @@ Welcome to the systems wiki!
     1. Mechanical Design
     1. Mass budget
     1. Materials List
+    1. Thermal Management
 1. Testing
     1. Unit Test plans
     1. Integration Test plans
