@@ -26,7 +26,7 @@ Welcome to the systems wiki!
     1. Radio Link Budget
     1. ICDs
 1. Physical Structure
-    1. [Mechanical Design](/silver-sat/systems/wiki/Mechanical Design)
+    1. [Mechanical Design](/silver-sat/systems/wiki/Mechanical-Design)
     1. Mass budget
     1. Materials List
     1. Thermal Management
