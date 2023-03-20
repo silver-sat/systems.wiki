@@ -1,4 +1,3 @@
-Radio Link Budget
 ## Silversat Student Link Model
 <html><body>
 <!--StartFragment--><google-sheets-html-origin>
