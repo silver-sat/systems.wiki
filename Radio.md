@@ -38,3 +38,6 @@ Radio Serial0 settings | 57600, N, 8, 1 | Used for testing
 </div><!--EndFragment-->
 </body>
 </html>
+
+## Contact time estimates from STK simulation
+![Contact_Time](https://user-images.githubusercontent.com/64690557/226425949-37698390-8a7c-4d5c-8a2d-68c0e1ae7c88.jpg)
