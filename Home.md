@@ -27,7 +27,7 @@ Welcome to the systems wiki!
     1. [ICDs](/silver-sat/systems/wiki/ICD)
 1. Physical Structure
     1. [Mechanical Design](/silver-sat/systems/wiki/Mechanical-Design)
-    1. Mass budget
+    1. [Mass budget](/silver-sat/systems/wiki/Mass-Budget)
     1. Materials List
     1. Thermal Management
 1. Testing
