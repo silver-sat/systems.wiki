@@ -10,7 +10,7 @@ Welcome to the systems wiki!
         1. Payload
             1. [Hardware](https://github.com/silver-sat/Payload_Board)
             1. Software
-        1. Radio
+        1. [Radio](/silver-sat/systems/wiki/Radio)
             1. [Antenna](https://www.endurosat.com/cubesat-store/cubesat-antennas/uhf-antenna/)
             1. [Hardware](https://github.com/silver-sat/Radio_Board)
             1. [Software](https://github.com/silver-sat/Radio_Software)
