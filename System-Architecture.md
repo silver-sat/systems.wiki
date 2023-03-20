@@ -8,5 +8,5 @@ The satellite shares a common PC104-like backplane design.  Each subsystem's pow
 
 The full system includes both the Cubesat and Ground Station (sorely need a better picture)
 
-![Full System Architecture](https://user-images.githubusercontent.com/64690557/226222081-322aaca3-fb10-48d0-9d07-15b19b88449e.jpg)
 
+![Full_System_Architecture2](https://user-images.githubusercontent.com/64690557/226222301-5d58ebf1-e05d-4dfe-8de7-a53cfe55c1b8.jpg)
