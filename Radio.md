@@ -29,7 +29,7 @@ Frames use HDLC format.  HDLC is a requirement for FEC.
 
 Data is NRZI (non-return to zero, inverted) encoded.  
 
-Operation is similar to AX.25 using UI frames.  Normally the linux kernel would construct the remainder of the frame, however we are using tncattach in order to reduce the per packet overhead.  tncattach only adds 4 bytes of overhead compared to 16 for kissattach/AX.25.
+Operation is similar to AX.25 using UI frames.  Normally the linux kernel would construct the remainder of the frame, however we are using <b>tncattach</b> in order to reduce the per packet overhead.  <b>tncattach</b> only adds 4 bytes of overhead compared to 16 for kissattach/AX.25.
 
 The AX5043 automatically adds the start and end flags (0x7E) and handles bit-stuffing.  A 16-bit CRC frame check sequence is also added.  The address and control fields are not used.
 
