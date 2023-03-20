@@ -21,7 +21,7 @@ Welcome to the systems wiki!
         1. [Hardware](/silver-sat/systems/wiki/Ground-Station-Hardware)
         1. GNU Radio Receiver
 1. [Satellite System Design](/silver-sat/systems/wiki/Satellite-System-Design)
-    1. Electrical Power Budget
+    1. [Electrical Power Budget](/silver-sat/systems/widi/Satellite-System-Design/Power-Budget)
     1. Attitude Stabilization
     1. Radio Link Budget
     1. ICDs
