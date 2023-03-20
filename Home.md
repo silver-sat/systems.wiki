@@ -1,7 +1,7 @@
 Welcome to the systems wiki!
 1. Concept of Operations
     1. Day in the Life of Silversat
-1. [System Architecture] (/systems/System Architecture)
+1. [System Architecture] (/silver-sat/systems/wiki/System-Architecture)
     1. Satellite
         1. Avionics
             1. [Hardware](https://github.com/silver-sat/Avionics_Board)
