@@ -1,1 +1,1 @@
-![Mechanical Design](https://drive.google.com/file/d/1Ji11fBfR97OSyGpkiE4C8cIJFiORud1R/view?usp=share_link)
+![Mechanical Design](https://drive.google.com/file/d/1_EfAU_cEfF93ZclPyhmz77pLmnNzcmO-/view?usp=share_link)
