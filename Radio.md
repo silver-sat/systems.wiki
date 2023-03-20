@@ -4,21 +4,48 @@ For testing and initial development, our base station is simply a second copy of
 
 Multiple factors impact our link:
 1. The file size of the photo defines the amount of data we need to transfer.  Estimates are based on a max file size of 75 kB.
-2. Simulations were performed using STK to determine the time necessary to transfer the file.
-3. There is no link-layer protocol.  TCP/IP is used to serve this function for the transfer of data to the social media site.
-4. The ground station provides a proxy to convert from http to https on the ground.  This ensures that the data is unencrypted so that anyone can receive the data.
+1. Simulations were performed using STK to determine the time necessary to transfer the file.
+1. There is no link-layer protocol.  TCP/IP is used to serve this function for the transfer of data to the social media site.  TCP assumes that lost packets are due to congestion, so the rate at which packets are lost/dropped will affect the packet transfer rate.
+1. We are secondary on the channel, so it is entirely possible we may get significant interference and lose packets during a transfer.
+1. The packet error rate (PER) needs to be below some threshold, which is TBD.  Packet error rate is far easier to test than bit error rate, because the system is natively set up to transfer packets.
 
-Error handling may be enhanced by incorporating forward error correction (FEC), particularly for burst-type errors.
+The ground station provides a proxy to convert from http to https on the ground.  This ensures that the data is unencrypted so that anyone can receive the data.
+
+## Estimating the AX5043 receiver performance
+The AX5043 was designed for terrestrial short-range links.  The input sensitivity is not specified at 433 MHz, but the data in Table 11 of the AX5043 datasheet is the same for both frequencies, so the value for IS(ber969) can be used.  Table 11 does not include h=0.5, but the spec in Table 12 does.
+
+The value for FSK, BER=10<sup>-3</sup> without FEC, h=0.5, 10 kbps is -116 dBm.  With FEC, it is -122 kbps (5 kbps after correction).
+For a terrestrial link, No = -174 dBm.  Our bandwidth is set for 14.4 kHz (without FEC).  For FSK @ 10<sup>-3</sup> BER, requires about 10 dB Eb/No.  
+
+Therefore, the AX5043 loss from theoretical is approximately 6.4 dB.  We assume this is the sum of noise figure and implementation losses (phase noise and other impairments), but the net effect is still the same.  We can recover some of that (~ 2dB?) by adding an LNA into the receive chain.
+
+## Frame Format
+Without FEC, the radio sends a preamble consisting of N bytes of an alternating 1/0 pattern (0x7E when using FEC) to synchronize the receiver clock.  
+Frames use HDLC format.  HDLC is a requirement for FEC.  
+
+Data is NRZI (non-return to zero, inverted) encoded.  
+
+Operation is similar to AX.25 using UI frames.  Normally the linux kernel would construct the remainder of the frame, however we are using tncattach in order to reduce the per packet overhead.  tncattach only adds 4 bytes of overhead compared to 16 for kissattach/AX.25.
+
+The AX5043 automatically adds the start and end flags (0x7E) and handles bit-stuffing.  A 16-bit CRC frame check sequence is also added.  The address and control fields are not used.
+
 
 ## Required error performance
 At 9600 baud, it takes a minimum of 62.5 seconds to complete a transfer one-way.  Assuming that our link utilization is about 25%, the estimated transfer time is about 250 seconds, which is just within our estimated contact time (see below), but doesn't leave a lot of room for setup and establishing the link.  
 
-## Doppler compensation
-The AX5043 synthesizer can be retuned without requiring a recal of the synthesizer provided the step size is below X MHz.  This is well within our expected doppler shift (+/- 10 kHz).
-
 Packet size has not yet been optimized, but the radio is limited to a maximum of 512 byte packets.  
 
-Another limitation of the AX5043 is that the switch from Transmit to Receive (and vice-versa) must be performed manually (i.e. not automatically by the radio).  In practice, this requires a method to perform clear channel assessment (CCA).  Since this is a point-to-point link, simply checking the current channel RSSI has been tested and working for AWGN links.  
+Error handling may be enhanced by incorporating forward error correction (FEC), particularly for burst-type errors, but has not yet been tested.
+
+## Doppler compensation
+The radio AFC has a practical limit of +/- ¼ of the filter bandwidth.  The filter bandwidth is typically set to (1+h)*baud_rate, so for 9600 baud GMSK, the AFC range is +/- 3600 Hz.  At 19200, the range becomes +/- 7200 Hz.  Typical max doppler is about +/- 10 kHz.  Therefore, we will likely need to re-tune the synthesizer during a transfer.  Fortunately, the AX5043 is designed to support frequency hopping.
+
+Per the AX5043 datasheet, switches between FREQA and FREQB are done in 30uS typical (“frequency hop”).  Re-ranging of the VCO is only required if the frequency change is greater than 2.5 MHz.  The TX frequency should be stored in FREQA and RX in FREQB.  Therefore we will likely need to modify the frequency change commands to include both frequencies (or just the amount of doppler compensation and allow the frequencies to be calculated)  
+
+Note that since the direction of the shift is different from uplink to downlink, we will also be shifting depending on the transmit/receive state of the radio.  From the perspective of the ground, the transmitter gets offset downward and the receiver gets offset upward, when the satellite is approaching (and vice versa when it is receding).  The radio will need to switch between the two frequencies when it switches from Tx to Rx (only on the ground, the satellite does nothing).
+
+## AX5043 limitations
+As per the device errata, the AX5043 must be manually changed from Transmit to Receive (i.e. not automatically by the radio).  In practice, this requires a clear channel assessment (CCA) algorithm to determine when it is safe to switch.  Since this is a point-to-point link, simply checking the current channel RSSI has been tested and working for AWGN links.  
 
 <html><body>
 <!--StartFragment--><div dir="ltr" style="margin-left:0pt;" align="left" id="docs-internal-guid-bde5a17a-7fff-e1c9-b6ab-cf74aa831c0d">
