@@ -24,7 +24,7 @@ Welcome to the systems wiki!
     1. [Electrical Power Budget](/silver-sat/systems/wiki/Power-Budget)
     1. [Attitude Stabilization](/silver-sat/systems/wiki/Attitude-Stabilization)
     1. [Radio Link Budget](/silver-sat/systems/wiki/Link-Budget)
-    1. ICDs((/silver-sat/systems/wiki/ICD)
+    1. [ICDs](/silver-sat/systems/wiki/ICD)
 1. Physical Structure
     1. [Mechanical Design](/silver-sat/systems/wiki/Mechanical-Design)
     1. Mass budget
