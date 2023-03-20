@@ -1,0 +1,1 @@
+Info about the Ground Station Hardware
