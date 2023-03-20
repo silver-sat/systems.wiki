@@ -1,7 +1,7 @@
 Welcome to the systems wiki!
 1. Concept of Operations
     1. Day in the Life of Silversat
-1. [System Architecture] (/silver-sat/systems/wiki/System-Architecture)
+1. [System Architecture](/silver-sat/systems/wiki/System-Architecture)
     1. Satellite
         1. Avionics
             1. [Hardware](https://github.com/silver-sat/Avionics_Board)
@@ -26,7 +26,7 @@ Welcome to the systems wiki!
     1. Radio Link Budget
     1. ICDs
 1. Physical Structure
-    1. [Mechanical Design](/systems/Mechanical Design)
+    1. [Mechanical Design](/silver-sat/systems/wiki/Mechanical Design)
     1. Mass budget
     1. Materials List
     1. Thermal Management
