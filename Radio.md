@@ -8,7 +8,13 @@ Multiple factors impact our link:
 3. There is no link-layer protocol.  TCP/IP is used to serve this function for the transfer of data to the social media site.
 4. The ground station provides a proxy to convert from http to https on the ground.  This ensures that the data is unencrypted so that anyone can receive the data.
 
-Error handling may be enhanced by incorporating forward error correction (FEC), particularly for burst-type errors.  
+Error handling may be enhanced by incorporating forward error correction (FEC), particularly for burst-type errors.
+
+## Required error performance
+At 9600 baud, it takes a minimum of 62.5 seconds to complete a transfer one-way.  Assuming that our link utilization is about 25%, the estimated transfer time is about 250 seconds, which is just within our estimated contact time (see below), but doesn't leave a lot of room for setup and establishing the link.  
+
+## Doppler compensation
+The AX5043 synthesizer can be retuned without requiring a recal of the synthesizer provided the step size is below X MHz.  This is well within our expected doppler shift (+/- 10 kHz).
 
 Packet size has not yet been optimized, but the radio is limited to a maximum of 512 byte packets.  
 
