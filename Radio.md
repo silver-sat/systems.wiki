@@ -15,7 +15,7 @@ The ground station provides a proxy to convert from http to https on the ground.
 The AX5043 was designed for terrestrial short-range links.  The input sensitivity is not specified at 433 MHz, but the data in Table 11 of the AX5043 datasheet is the same for both frequencies, so the value for IS(ber969) can be used.  Table 11 does not include h=0.5, but the spec in Table 12 does.
 
 The value for FSK, BER=10<sup>-3</sup> without FEC, h=0.5, 10 kbps is -116 dBm.  With FEC, it is -122 kbps (5 kbps after correction).
-For a terrestrial link, No = -174 dBm.  Our bandwidth is set for 14.4 kHz (without FEC).  For FSK @ 10<sup>-3</sup> BER, requires about 10 dB Eb/No.  
+For a terrestrial link, No = -174 dBm/Hz.  If the bandwidth is set for 14.4 kHz (without FEC, using (1+h)*baud rate).  For FSK @ 10<sup>-3</sup> BER, requires about 10 dB Eb/No.  
 
 Therefore, the AX5043 loss from theoretical is approximately 6.4 dB.  We assume this is the sum of noise figure and implementation losses (phase noise and other impairments), but the net effect is still the same.  We can recover some of that (~ 2dB?) by adding an LNA into the receive chain.
 
