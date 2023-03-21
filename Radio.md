@@ -17,8 +17,8 @@ The ground station provides a proxy to convert from http to https on the ground.
 ## Estimating the AX5043 receiver performance
 The AX5043 was designed for terrestrial short-range links.  Referring to the datasheet, the input sensitivity is not specified at 433 MHz, but the data in Table 11 of the AX5043 datasheet is the same for both 433 and 868, so the value for IS<sub>BER868</sub> can be used.  Furthermore, Table 11 does not include h=0.5, but the spec in Table 12 does.
 
-The value for FSK, BER=10<sup>-3</sup> without FEC, h=0.5, 10 kbps is -116 dBm.  With FEC, it is -122 kbps (5 kbps after correction).
-For a terrestrial link, No = -174 dBm/Hz.  
+Per the datasheet, the sensitivity for FSK, BER=10<sup>-3</sup> without FEC, h=0.5, 10 kbps is -116 dBm.  With FEC, it is -122 kbps (5 kbps after correction).
+For a terrestrial link (T=290K), No = -174 dBm/Hz.  
 Assume the bandwidth is set for 14.4 kHz (without FEC, using (1+h)*baud rate).  
 And FSK @ 10<sup>-3</sup> BER (coherent) requires about 10 dB Eb/No.  
 
