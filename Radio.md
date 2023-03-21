@@ -1,6 +1,9 @@
+## Radio System Block Diagram
+![Satellite_Radio](https://user-images.githubusercontent.com/64690557/226666798-f83cfb82-de25-46a8-9189-c026025434f0.jpg)
+
 The satellite's radio is based on the AX5043.  We operate in two modes: an ASK mode to create the CW beacon and a GMSK mode as our main data link.
 
-For testing and initial development, our base station is simply a second copy of the radio board.  This will be modified to incorporate a power amplifier in the final configuration.
+For testing and initial development, we've used a mock base station, simply a second copy of the radio board.  This will ultimately be modified to something closer to the architecture on the Ground Station page.
 
 Multiple factors impact our link:
 1. The file size of the photo defines the amount of data we need to transfer.  Estimates are based on a max file size of 75 kB.
