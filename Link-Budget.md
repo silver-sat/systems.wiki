@@ -67,4 +67,4 @@ Margin (dB) (SNR method) | 6.06 | 17.47
 </html>
 
 ## AMSAT-IARU Model
-[AMSAT-IARU Link Model](https://docs.google.com/spreadsheets/d/1pV4gbjVX15tMz7vjpZ87v4o2CXtMyeMI/edit?usp=sharing&ouid=110109580254606038983&rtpof=true&sd=true)
+[AMSAT-IARU_Link_Model_Rev2.5.5_Silversat_20230120.xlsx](https://github.com/silver-sat/systems/files/11039520/AMSAT-IARU_Link_Model_Rev2.5.5_Silversat_20230120.xlsx)
