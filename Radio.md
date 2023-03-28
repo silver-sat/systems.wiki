@@ -26,6 +26,9 @@ Summing it all up, the AX5043 loss from theoretical is approximately 6.4 dB.
 We assume this is the sum of noise figure and implementation losses (phase noise and other impairments), but the net effect is still the same.  
 We can recover some of that (~ 2dB?) by adding an LNA into the receive chain.
 
+## Beacon Format
+The beacon data includes the Call Sign for the satellite, a space, and four alpha characters representing the status of each satellite subsystem board.  The beacon string is then converted to Morse code, and transmitted as OOK (on-off keying, essentially a CW morse code sequence) on our primary data frequency.
+
 ## Frame Format
 Without FEC, the radio sends a preamble consisting of N bytes of an alternating 1/0 pattern (0x7E when using FEC) to synchronize the receiver clock.  
 Frames use HDLC format.  HDLC is a requirement for FEC.  
