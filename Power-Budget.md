@@ -78,9 +78,9 @@ EPS supply efficiency |   |   |   |   |   | Each module separately includes
 
 Other Assumptions  
 1. We will not attempt a tweet unless a pass is greater than 300 seconds (5 minutes).  See contact time with ground station graph on systems wiki.
-2. Avionics will shut down an active tweet if it takes longer than X seconds.
-3. Input power is contributed only from one side.  We really need an STK simulation to get a better estimate.
-4. Antenna can be switched off after it is deployed.  (run off LUP5V? Would need to move Payload to 5V)
+2. Avionics will shut down an active tweet if it takes longer than 10 minutes.
+3. Input power is contributed only from one side. 
+4. Antenna can be switched off after it is deployed.  
 5. No energy captured from Albedo or other IR radiation sources (Earth)
 
 <!--EndFragment-->
