@@ -1,11 +1,11 @@
 Info on the ground station
 * [Hardware](/silver-sat/systems/wiki/Ground-Station-Hardware)
 
-The following diagrams were used to develop the link budget.
 
-This configuration is separated into an inside and outside segment, where the outside segment is designed to be mounted in close proximity to the antenna.  
-Antenna rotors and satellite tracking software (position and doppler correction) are not shown, but are necessary for sustained contact through a Tweet.
-The inside segment uses a modified copy of our satellite radio board, with additional RF modules to increase the output power.
+
+The SilverSat ground station is separated into an inside and outside segment, where the outside segment is designed to be mounted in close proximity to the antenna.  When deployed at the Goddard Amateur Radio Club WA3NAN, the outside segment may optionally be mounted at the antenna patch panel.
+Antenna rotors and satellite tracking software (position and doppler correction) are not shown, but are necessary for sustained contact through a Tweet. For the WA3NAN deployment, a separate computer and rotor controller are used to drive a Yeasu G5500 az-el mount.
+The inside segment uses a modified copy of our satellite radio board as a radio.  The transmit signal from the radio routes through a medium power driver amp and then to an 80W power amp. The receive signal comes directly from the outdoor segment.
 The outside segment provides RF signal path filtering and switching, and receive signal amplification to set the receiver noise floor.  
 
 ## Inside Segment
