@@ -21,10 +21,10 @@ Estimates will be revised as measured data becomes available.
 ## Power Scenarios
 <html><body>
 
-Scenarios |   |   |   |  
+Scenarios |   |   |
 -- | -- | -- | --
-  | "SLEEP" | "PHOTO" | "COMMS" |"SSDV"
-  | Beacons Only | Photo w/Beacons | Tweet w/ Beacons | Downlink photo over SSDV
+  | "SLEEP" | "PHOTO" | "COMMS" 
+  | Beacons Only | Photo w/Beacons | Tweet w/ Beacons 
   |   |   |  
 Number of beacons | 61 | 61 | 56
   |   |   |  
