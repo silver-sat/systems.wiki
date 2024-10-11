@@ -21,7 +21,7 @@ Estimates will be revised as measured data becomes available.
 ## Power Scenarios
 <html><body>
 
-Scenarios |   |   |
+Scenarios |   |   
 -- | -- | -- | --
   | "SLEEP" | "PHOTO" | "COMMS" 
   | Beacons Only | Photo w/Beacons | Tweet w/ Beacons 
