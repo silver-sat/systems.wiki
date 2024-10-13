@@ -18,6 +18,40 @@ Estimates will be revised as measured data becomes available.
 | light | 56 | 0.93 | 3360 |
 | dark | 36 | 0.60 | 2160 |
 
+## New Power Scenarios
+
+<google-sheets-html-origin style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">
+  | "SLEEP" | "PHOTO" | "COMMS" | "SSDV"
+-- | -- | -- | -- | --
+  | Beacons Only | Photo w/Beacons | Command/ Telemetry or tweet | SSDV downloads w/ Beacons
+  |   |   |   |  
+Number of beacons (per orbit) | 61 | 61 | 57 | 40
+  |   |   |   |  
+Input Energy | 10119 | 10119 | 10119 | 10119
+  |   |   |   |  
+Input Diode | 464 | 464 | 464 | 464
+MPP Charger | 965 | 965 | 965 | 965
+Net input to battery | 8689 | 8689 | 8689 | 8689
+  |   |   |   |  
+Heaters | 127 | 127 | 127 | 127
+EPS | 408 | 408 | 408 | 408
+Payload | 0 | 342 | 855 | 2493
+Radio (receive) | 1156 | 1156 | 1156 | 1156
+Radio (beacons) | 1392 | 1392 | 1301 | 913
+Radio (payload ops) | 0 | 0 | 883 | 2650
+Avionics | 464 | 464 | 464 | 464
+Net out of battery | 3547 | 3889 | 5194 | 8210
+watts(OAP) | 0.643 | 0.704 | 0.941 | 1.487
+Net Excess Energy | 5143 | 4800 | 3495 | 479
+  |   |   |   |  
+Net Converter Losses | 628 | 757 | 1251 | 2391
+Payload | 0 | 129 | 322 | 937
+Radio (beacons) | 529 | 529 | 494 | 347
+Radio (Payload ops) | 0 | 0 | 336 | 1007
+Avionics | 99 | 99 | 99 | 99
+
+</google-sheets-html-origin>
+
 ## Power Scenarios
 <html><body>
 
