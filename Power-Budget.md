@@ -57,8 +57,9 @@ Avionics | 99 | 99 | 99 | 99
 ## New Constants and Assumptions
 <google-sheets-html-origin style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">
 
-SSDV transmission on time | 2 | minutes
+Parameter | Value | Units / Notes
 -- | -- | --
+SSDV transmission on time | 2 | minutes
 SSDV transmission on time | 120 | seconds
 SSDV sessions per orbit | 6 |  
 Total SSDV on time | 720 | seconds
@@ -77,26 +78,6 @@ EPS supply efficiency |   |  
 3.3V loss factor | 133%
 
 </google-sheets-html-origin>
-
-## Assumptions
-
-<html><body>
-<!--StartFragment--><google-sheets-html-origin>
-
-Constants (used elsewhere) & Assumptions |   |   |   |   |   |  
--- | -- | -- | -- | -- | -- | --
-Morse unit time | 67 | milliseconds |   |   |   |  
-Tweet Time | 5 | minutes | "worst case"?, limited by max pass time |   |   |  
-Tweet Time | 400 | seconds |   |   |   |  
-Tweet transmit fraction | 80% | the radio will be in transmit X% of the time. |   |   |   | NOTE: this is not the link utilization.  The radio could be in transmit (like when there's an error) longer than it's receiving.  This is because TCP will try to open up the window to push more data, but won't know until it gets a NACK.
-Beacon interval | 90 | seconds |   |   |   |  
-MEV margins | 5% | from datasheet typical (no max spec'd) |   |   |   |  
-MEV margins | 20% | on engineering estimates |   |   |   |  
-EPS supply efficiency |   |   |   |   |   | Each module separately includes energy due to supply efficiency (because of different operating modes)
-5V bus | 82% | min | @2A | from EPS datasheet |   | LUP5V is assumed to be 100% efficient off of 5V bus (so net is value in B10)
-5V loss factor | 22% |   | multiply by Pout to get loss |   |   |  
-3.3V bus | 72% | min | @2A | from EPS datasheet |   |  
-3.3V loss factor | 39% |   |   |   |   |  
 
 Other Assumptions  
 1. We will not attempt a tweet unless a pass is greater than 300 seconds (5 minutes).  See contact time with ground station graph on systems wiki.
