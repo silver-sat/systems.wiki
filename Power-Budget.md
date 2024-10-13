@@ -18,9 +18,10 @@ Estimates will be revised as measured data becomes available.
 | light | 56 | 0.93 | 3360 |
 | dark | 36 | 0.60 | 2160 |
 
-## New Power Scenarios
+## Power Scenarios
 
 <google-sheets-html-origin style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">
+
   | "SLEEP" | "PHOTO" | "COMMS" | "SSDV"
 -- | -- | -- | -- | --
   | Beacons Only | Photo w/Beacons | Command/ Telemetry or tweet | SSDV downloads w/ Beacons
@@ -50,45 +51,8 @@ Radio (beacons) | 529 | 529 | 494 | 347
 Radio (Payload ops) | 0 | 0 | 336 | 1007
 Avionics | 99 | 99 | 99 | 99
 
+
 </google-sheets-html-origin>
-
-## Power Scenarios
-<html><body>
-
-Scenarios |   |   |   
--- | -- | -- | --
-  | "SLEEP" | "PHOTO" | "COMMS" 
-  | Beacons Only | Photo w/Beacons | Tweet w/ Beacons 
-  |   |   |  
-Number of beacons | 61 | 61 | 56
-  |   |   |  
-  |   |   |  
-Input Energy | 6746 | 6746 | 6746
-  |   |   |  
-Input Diode | 464 | 464 | 464
-MPP Charger | 628 | 628 | 628
-Net input to battery | 5654 | 5654 | 5654
-  |   |   |  
-Heaters | 153 | 153 | 153
-EPS | 153 | 153 | 408
-Payload |   | 567 | 463
-Radio (receive) | 1199 | 1199 | 1199
-Radio (beacons) | 614 | 614 | 564
-Radio (tweet) | 0 | 0 | 901
-Avionics | 1265 | 1265 | 911
-Net out of battery | 3385 | 3952 | 4599
-  |   |   |  
-Net Excess Energy | 2269 | 1702 | 1054
-  |   |   |  
-Net Converter Losses | 465 | 567 | 707
-Payload | 0 | 102 | 83
-Radio (beacons) | 111 | 111 | 102
-Radio (tweet) | 0 | 0 | 168
-Avionics | 354 | 354 | 354
-
-<!--EndFragment-->
-</body>
-</html>
 
 ## Assumptions
 
@@ -116,6 +80,9 @@ Other Assumptions  
 3. Input power is contributed only from one side. 
 4. Antenna can be switched off after it is deployed.  
 5. No energy captured from Albedo or other IR radiation sources (Earth)
+6. SSDV mode will be scheduled in sessions. In each session, the payload is powered on, and then the picture is transmitted 4 times.
+7. SSDV picture size is 320x240
+8. Beacon period increased to 2 minutes during orbits with SSDV session
 
 <!--EndFragment-->
 </body>
