@@ -1,5 +1,5 @@
 [Old Power Budget Spreadsheet](https://docs.google.com/spreadsheets/d/1MCghrD-N5sAPgfTAAcaw2E6W3BX2ZuSmn4Ke7IUGwqk/edit?usp=sharing) <br>
-[New Power Budget Spreadsheet](https://docs.google.com/spreadsheets/d/1MC_1ltNatzTzL2cMoPYZurw5iloWj9_D/edit?usp=sharing&ouid=110109580254606038983&rtpof=true&sd=true)
+[New Power Budget Spreadsheet](https://docs.google.com/spreadsheets/d/1dp6CArIsZ7EpnGifNeov6AA3ORsnarb2/edit?usp=sharing&ouid=104810863352029301257&rtpof=true&sd=true)
 
 The referenced spreadsheet can be used to run scenarios based on various operating models.
 The summary of our current estimate is on the Summary Tab.
