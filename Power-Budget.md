@@ -54,7 +54,7 @@ Avionics | 99 | 99 | 99 | 99
 
 </google-sheets-html-origin>
 
-## New Constants and Assumptions
+## Constants and Assumptions
 <google-sheets-html-origin style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">
 
 Parameter | Value | Units / Notes
