@@ -54,6 +54,29 @@ Avionics | 99 | 99 | 99 | 99
 
 </google-sheets-html-origin>
 
+## New Constants and Assumptions
+<google-sheets-html-origin style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">
+SSDV transmission on time | 2 | minutes
+-- | -- | --
+SSDV transmission on time | 120 | seconds
+SSDV sessions per orbit | 6 |  
+Total SSDV on time | 720 | seconds
+Tweet Time | 5 | minutes worst case
+Tweet Time | 300 | seconds
+Tweet transmit fraction | 80% | the radio will be in transmit X% of the time.
+Morse unit time | 100 | milliseconds
+Beacon interval | 90 | seconds
+Beacon interval (SSDV) | 120 | seconds
+MEV margins | 5% | from datasheet typical (no max spec'd)
+MEV margins | 20% | on engineering estimates
+EPS supply efficiency |   |  
+5V bus | 62% | min
+5V loss factor | 60% |  
+3.3V bus | 43% | min
+3.3V loss factor | 133%
+
+</google-sheets-html-origin>
+
 ## Assumptions
 
 <html><body>
