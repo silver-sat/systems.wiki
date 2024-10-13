@@ -20,6 +20,7 @@ Estimates will be revised as measured data becomes available.
 
 ## Power Scenarios
 
+All calculations are per-orbit. 
 <google-sheets-html-origin style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">
 
   | "SLEEP" | "PHOTO" | "COMMS" | "SSDV"
@@ -88,6 +89,8 @@ Other Assumptions  
 6. SSDV mode will be scheduled in sessions. In each session, the payload is powered on, and then the picture is transmitted 4 times.
 7. SSDV picture size is 320x240
 8. Beacon period increased to 2 minutes during orbits with SSDV session
+9. The CubeSat will take a maximum of one photo per orbit.  It will not take a photo on the same orbit as a Comms contact, nor will it take a photo on an orbit with scheduled SSDV sessions.
+
 
 <!--EndFragment-->
 </body>
