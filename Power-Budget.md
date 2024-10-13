@@ -20,7 +20,7 @@ Estimates will be revised as measured data becomes available.
 
 ## Power Scenarios
 
-All calculations are per-orbit. 
+All calculations are per-orbit. All energy values are in Joules
 <google-sheets-html-origin style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">
 
   | "SLEEP" | "PHOTO" | "COMMS" | "SSDV"
@@ -44,7 +44,7 @@ Radio (payload ops) | 0 | 0 | 883 | 2650
 Avionics | 464 | 464 | 464 | 464
 Net out of battery | 3547 | 3889 | 5194 | 8210
 watts(OAP) | 0.643 | 0.704 | 0.941 | 1.487
-Net Excess Energy | 5143 | 4800 | 3495 | 479
+**Net Excess Energy** | **5143** | **4800** | **3495** | **479**
   |   |   |   |  
 Net Converter Losses | 628 | 757 | 1251 | 2391
 Payload | 0 | 129 | 322 | 937
@@ -72,7 +72,7 @@ Beacon interval | 90 | seconds
 Beacon interval (SSDV) | 120 | seconds
 MEV margins | 5% | from datasheet typical (no max spec'd)
 MEV margins | 20% | on engineering estimates
-EPS supply efficiency |   |  
+**EPS supply efficiency** |   |  
 5V bus | 62% | min
 5V loss factor | 60% |  
 3.3V bus | 43% | min
