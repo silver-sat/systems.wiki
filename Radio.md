@@ -46,7 +46,8 @@ _Local/Remote_ - Local refers to the endpoint connected to the radio.  Remote re
 _Endpoint_ - refers to either Payload or Avionics, or the Ground Station computer or Proxy.  The endpoint does not necessarily refer to hardware (e.g. the Ground station and Proxy could be hosted on the same hardware)
 
 _IL2P - Improved Layer 2 Protocol_ - “IL2P is a Layer 2 packet format that incorporates Forward Error Correction (FEC), packet-synchronous scrambling, and efficient encoding of variable-length packets for narrow-band digital data links.”  Silversat uses IL2P, tunneled through AX5043 framing.  The AX5043 framing allows us to use the packet logic.
-A typical IL2P enabled frame will look like
+A typical IL2P enabled frame will look like:
+
 AX5043 Preamble + AX5043 Frame Sync + Length byte + KISS Command Byte + IL2P Frame Sync + IL2P Header + IL2P Header Parity + IL2P Payload + IL2P Payload Parity + IL2P CRC (Hamming encoded)
 
 IL2P uses NRZ encoding, with no HDLC bit-stuffing.  In the AX5043 this requires “Raw, Pattern Match” framing.  The AX5043 automatic CRC checking is disabled.  
