@@ -61,9 +61,9 @@ Packet size has not yet been optimized, but the radio is limited to a maximum of
 ## Doppler compensation
 The radio AFC has a practical limit of +/- ¼ of the filter bandwidth.  The filter bandwidth is typically set to (1+h)*baud_rate, so for 9600 baud GMSK, the AFC range is +/- 3600 Hz.  Typical max doppler is about +/- 10 kHz.  Therefore, we will likely need to re-tune the synthesizer during a transfer.  Fortunately, the AX5043 is designed to support frequency hopping.
 
-Per the AX5043 datasheet, switches between FREQA and FREQB are done in 30uS typical (“frequency hop”).  Re-ranging of the VCO is only required if the frequency change is greater than 2.5 MHz.  The TX frequency should be stored in FREQA and RX in FREQB.  The Ground Station Software formats the doppler compensation values from GPredict and forwards them to the radio.  The radio stores those values in the appropriate synthesizer register and applies those frequencies when switching from transmit to receive.  
+Per the AX5043 datasheet, switches between FREQA and FREQB are done in 30uS typical (“frequency hop”).  Re-ranging of the VCO is only required if the frequency change is greater than 2.5 MHz.  The TX frequency should be stored in FREQA and RX in FREQB.  The Ground Station Software formats the doppler compensation values from GPredict and forwards them to the radio.  
 
-Note that since the direction of the shift is different from uplink to downlink, we will also be shifting depending on the transmit/receive state of the radio.  From the perspective of the ground, the transmitter gets offset downward and the receiver gets offset upward, when the satellite is approaching (and vice versa when it is receding).  The radio will need to switch between the two frequencies when it switches from Tx to Rx (only on the ground, the satellite does nothing).
+The ground station radio switches between the two frequencies when it switches from Tx to Rx (only on the ground, the satellite does nothing).
 
 ## AX5043 limitations
 As per the device errata, the AX5043 must be manually changed from Transmit to Receive (i.e. not automatically by the radio).  In practice, this requires a clear channel assessment (CCA) algorithm to determine when it is safe to switch.  Since this is a point-to-point link, simply checking the current channel RSSI has been tested and working for AWGN links.  
