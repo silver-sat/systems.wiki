@@ -56,9 +56,7 @@ IL2P uses NRZ encoding, with no HDLC bit-stuffing.  In the AX5043 this requires 
 ## Required error performance
 At 9600 baud, it takes a minimum of 62.5 seconds to complete a transfer one-way.  Assuming that our link utilization is about 25%, the estimated transfer time is about 250 seconds, which is just within our estimated contact time (see below), but doesn't leave a lot of room for setup and establishing the link.  
 
-Packet size has not yet been optimized, but the radio is limited to a maximum of 512 byte packets.  
-
-Error handling may be enhanced by incorporating forward error correction (FEC), particularly for burst-type errors, but has not yet been tested.
+Packet size has not yet been optimized, but the radio is limited to a maximum of 512 byte packets.  However, we are currently limited to 239 byte packets (AX5043 max chunk size -1)
 
 ## Doppler compensation
 The radio AFC has a practical limit of +/- ¼ of the filter bandwidth.  The filter bandwidth is typically set to (1+h)*baud_rate, so for 9600 baud GMSK, the AFC range is +/- 3600 Hz.  At 19200, the range becomes +/- 7200 Hz.  Typical max doppler is about +/- 10 kHz.  Therefore, we will likely need to re-tune the synthesizer during a transfer.  Fortunately, the AX5043 is designed to support frequency hopping.
