@@ -30,15 +30,28 @@ We can recover some of that (~ 2dB?) by adding an LNA into the receive chain.
 The beacon data includes the Call Sign for the satellite, a space, and four alpha characters representing the status of each satellite subsystem board.  The beacon string is then converted to Morse code, and transmitted as OOK (on-off keying, essentially a CW morse code sequence) on our primary data frequency.
 
 ## Frame Format
-Without FEC, the radio sends a preamble consisting of N bytes of an alternating 1/0 pattern (0x7E when using FEC) to synchronize the receiver clock.  
-Frames use HDLC format.  HDLC is a requirement for FEC.  
+Some definitions are needed to understand the Silversat framing convention.
 
-Data is NRZI (non-return to zero, inverted) encoded.  
+A _Radio Packet_ uses either HDLC or ‘Raw, Pattern Match’ framing.  The radio automatically includes a CRC (type specified by the mode) on each packet and checks it upon reception when using HDLC. 
+When using Raw, Pattern Match framing, the generation of the hardware CRC bytes is disabled.  These packets start with a Preamble (N, 0xAA bytes), followed by a frame sync (0x33, 0x55, 0x33, 0x55), followed by the packet length byte.  This ‘AX5043’ frame encapsulates an IL2P frame.
 
-Operation is similar to AX.25 using UI frames.  Normally the linux kernel would construct the remainder of the frame, however we are using <b>tncattach</b> in order to reduce the per packet overhead.  <b>tncattach</b> only adds 4 bytes of overhead compared to 16 for kissattach/AX.25.
+_Data Packets_ are kiss-encoded frames coming from either the proxy computer or from the Payload board.
 
-The AX5043 automatically adds the start and end flags (0x7E) and handles bit-stuffing.  A 16-bit CRC frame check sequence is also added.  The address and control fields are not used.
+_Command Packets_ are either a Local command (i.e. to a local endpoint), identified by the KISS command byte, or a Remote command, destined for the command processor at the other end of the link.  Remote commands are treated like Data packets by the radio except that upon reception, the destination address is used to identify routing to the appropriate endpoint.
 
+_KISS Packets_ are formatted packet containing either a Data Packet or Command packet.  KISS is used to delimit packets in the Radio processor memory.
+
+_Local/Remote_ - Local refers to the endpoint connected to the radio.  Remote refers to an endpoint connected via the radio.
+
+_Endpoint_ - refers to either Payload or Avionics, or the Ground Station computer or Proxy.  The endpoint does not necessarily refer to hardware (e.g. the Ground station and Proxy could be hosted on the same hardware)
+
+___IL2P_ - Improved Layer 2 Protocol__.  “IL2P is a Layer 2 packet format that incorporates Forward Error Correction (FEC), packet-synchronous scrambling, and efficient encoding of variable-length packets for narrow-band digital data links.”  Silversat uses IL2P, tunneled through AX5043 framing.  The AX5043 framing allows us to use the packet logic.
+A typical IL2P enabled frame will look like
+AX5043 Preamble + AX5043 Frame Sync + Length byte + KISS Command Byte + IL2P Frame Sync + IL2P Header + IL2P Header Parity + IL2P Payload + IL2P Payload Parity + IL2P CRC (Hamming encoded)
+
+IL2P uses NRZ encoding, with no HDLC bit-stuffing.  In the AX5043 this requires “Raw, Pattern Match” framing.  The AX5043 automatic CRC checking is disabled.  
+
+**Note** that the error correcting capability of the Reed Solomon codec will allow you to exceed the maximum packet size (by 8) due to scrambling (the errors get spread over an equivalent number of symbols) at the expense of actually correcting real bit errors.  Don’t do that.
 
 ## Required error performance
 At 9600 baud, it takes a minimum of 62.5 seconds to complete a transfer one-way.  Assuming that our link utilization is about 25%, the estimated transfer time is about 250 seconds, which is just within our estimated contact time (see below), but doesn't leave a lot of room for setup and establishing the link.  
