@@ -64,19 +64,18 @@ As per the device errata, the AX5043 must be manually changed from Transmit to R
 
 Parameter | Value | Notes
 -- | -- | --
-Modulation (data mode) | GMSK (h=0.5) |  
-Data encoding | NRZI | Add Interleaving/Scrambling?
-Deviation | +/- 2.4 kHz (h=0.5) | Deviation = ½* h * bitrate, 3.2 kHz (h= 0.67), used for testing so far
-Transmit BW | 28.8 KHz (main lobe) (19.2kbaud),14.4 KHz (9600 baud) | Transmit BW = (1+h)*BITRATE,(note that the AX library is using a strange ⅚ factor (i.e. (5/6 + h)* bitrate) for the Rx BW)
-Symbol rate (BITRATE) with FEC | 19.2kbps |  
+Modulation (data mode) | GFSK (BT=0.5) | Default.  Also supports FSK. 
+Data encoding | NRZI (inverted, differential) when using HDLC NRZ when using IL2P | Scrambling has not been enabled for HDLC IL2P scrambles the header and the payload
+Deviation | +/- 3.168 kHz (h=0.66) | Deviation = ½* h * bitrate
+Transmit BW | 16.023 KHz (9600 baud) | Transmit BW = (1+h)*BITRATE 
 Symbol rate (BITRATE) without FEC | 9600 bps |  
-FEC | Rate 1/2 , k=7 | Verify constraint length
+Error Correction | IL2P Payload uses Reed Solomon (255,239) IL2P Header uses Reed Solomon (255, 253) Primitive Element is 1 (not in IL2P spec!) | Library handles zero padding, so transmitted packet can be less than 255
 Operating frequency range | 400 to 520 MHz | Configurable
 Operating frequency | TBD | 433 MHz used for testing, satellite amateur band is between 435 to 438 MHz
-Receiver Bandwidth | TBD |  
-Error control | 16-bit CRC per packet. | See AX5043 programming manual for the polynomial
-Radio Serial1 settings | 19200, N, 8, 1 | Used for testing
-Radio Serial0 settings | 57600, N, 8, 1 | Used for testing
+Receiver Bandwidth | 16.023 kHz |  
+Error control | 16-bit CCITT CRC per packet.  Hamming encoded when IL2P is enabled.  Hardware CRC checking is disabled when using IL2P. | See AX5043 programming manual for the polynomial for hardware CRC (CCITT).  CRC bytes are always sent (even in RS mode).  Packets with CRC errors are not dropped when in RS mode by the hardware.
+Radio Serial1 settings | 9600, N, 8, 1 | 
+Radio Serial0 settings | 19200, N, 8, 1 | 
 
 </div><!--EndFragment-->
 </body>
