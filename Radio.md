@@ -59,7 +59,7 @@ At 9600 baud, it takes a minimum of 62.5 seconds to complete a transfer one-way.
 Packet size has not yet been optimized, but the radio is limited to a maximum of 512 byte packets.  However, we are currently limited to 239 byte packets (AX5043 max chunk size -1)
 
 ## Doppler compensation
-The radio AFC has a practical limit of +/- ¼ of the filter bandwidth.  The filter bandwidth is typically set to (1+h)*baud_rate, so for 9600 baud GMSK, the AFC range is +/- 3600 Hz.  At 19200, the range becomes +/- 7200 Hz.  Typical max doppler is about +/- 10 kHz.  Therefore, we will likely need to re-tune the synthesizer during a transfer.  Fortunately, the AX5043 is designed to support frequency hopping.
+The radio AFC has a practical limit of +/- ¼ of the filter bandwidth.  The filter bandwidth is typically set to (1+h)*baud_rate, so for 9600 baud GMSK, the AFC range is +/- 3600 Hz.  Typical max doppler is about +/- 10 kHz.  Therefore, we will likely need to re-tune the synthesizer during a transfer.  Fortunately, the AX5043 is designed to support frequency hopping.
 
 Per the AX5043 datasheet, switches between FREQA and FREQB are done in 30uS typical (“frequency hop”).  Re-ranging of the VCO is only required if the frequency change is greater than 2.5 MHz.  The TX frequency should be stored in FREQA and RX in FREQB.  Therefore we will likely need to modify the frequency change commands to include both frequencies (or just the amount of doppler compensation and allow the frequencies to be calculated)  
 
