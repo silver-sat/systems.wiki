@@ -30,5 +30,3 @@ Power |  
 See separate document: "BoM - EnduroSat - SilverSat" | 250.5
 
 </google-sheets-html-origin>
-
-Total Mass: 898.1g 
