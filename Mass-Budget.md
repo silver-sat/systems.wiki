@@ -5,7 +5,7 @@ Material | Total Mass (g)
 Structure |  
 Aluminum Alloy 6082 with a hard anodized finish | 113
 Aluminum Sheet | 37
-LittleFuse H-33 Magnet: 0.750”x0.125”x0.125" 4 each | 5.2
+Standex Meder - Alnico500 2.5 X 12.7 MM 11 each | 5.3
 Co-NETIC 0.152mm x 0.575cmx2.5xm, 8 each | 1.5
 RG-316: CINCH - 415-0033-MM150 | 6.3
 MOLEX - 0151320601 Cable Assy PICOLOCK 6 Circuit 100mm | 2.4
@@ -19,17 +19,18 @@ PCB+pin header, electronic components, UTJ Solar Cell | 43
 PCB+pin header, electronic components, UTJ Solar Cell | 43
 PCB+pin header, electronic components, UTJ Solar Cell | 44
 Avionics |  
-PCB+pin header, electronic components, Arathane conformal coat | 51
+PCB+pin header, electronic components, Arathane conformal coat | 49.2
 PCB+pin header, electronic components: Adafruit MPU-6050 | 1.8
 Payload |  
-PCB+pin header, electronic components, Arathane conformal coat | 73
+PCB+pin header, electronic components, Arathane conformal coat | 58
 PCB+pin header, electronic components: Raspberry Pi Zero | 9
 PCB+pin header, electronic components, ABS Lens housing: 4D Systems ucamiii camera | 6
 Radio |  
 PCB+pin header, electronic components, Arathane conformal coat | 42.8
 Power |  
-EnduroSat EPS 1 | 250.5
+See separate document: "BoM - EnduroSat - SilverSat" | 250.5
 
 </google-sheets-html-origin>
 
-Total Mass: 898.1 g
+
+## Total Mass: 881.4 g
