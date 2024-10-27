@@ -6,7 +6,7 @@ Component | Material | Quantity | Mass per Unit (g) | Total Mass (g)
 **Structure** |   |   |   |  
 1U CubeSat Structure, EnduroSat | Aluminum Alloy 6082 with a hard anodized finish | 1 | 113.00 | 113.00
 -Z Cover Panel, SilverSat | Aluminum Sheet | 1 | 37.00 | 37.00
-Magnets | Standex Meder - Alnico500 2.5 X 12.7 MM 11 each | 11 | 0.48 | 5.28
+Magnets | Standex Meder - Alnico500 2.5 X 12.7 MM | 11 | 0.48 | 5.28
 Hysteresis material | Co-NETIC 0.152mm x 0.575cmx2.5xm, 8 each | 8 | 0.19 | 1.50
 Radio - Antenna Coax | RG-316: CINCH - 415-0033-MM150 | 1 | 6.30 | 6.30
 Antenna DC Cabling | MOLEX - 0151320601 Cable Assy PICOLOCK 6 Circuit | 1 | 2.40 | 2.40
