@@ -25,7 +25,7 @@ Avionics IMU | PCB+pin header, electronic components: Adafruit MPU-6050 | 1 | 1.
 Payload Board, SilverSat | PCB+pin header, electronic components, Arathane conformal coat | 1 | 58.00 | 58.00
 Payload processor | PCB+pin header, electronic components: Raspberry Pi Zero | 1 | 9.00 | 9.00
 Payload camera | PCB+pin header, electronic components, ABS Lens housing: 4D Systems ucamiii camera | 1 | 6.00 | 6.00
-**Radio **|   |   |   |  
+**Radio**|   |   |   |  
 Radio Board, SilverSat | PCB+pin header, electronic components, Arathane conformal coat | 1 | 42.80 | 42.80
 **Power** |   |   |   |  
 EPS 1, EnduroSat |   | 1 | 250.50 | 250.50
