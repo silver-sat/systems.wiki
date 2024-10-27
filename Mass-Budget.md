@@ -1,4 +1,5 @@
 <google-sheets-html-origin style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">
+
 Material | Total Mass (g)
 -- | --
 Structure |  
@@ -27,6 +28,8 @@ PCB+pin header, electronic components, ABS Lens housing: 4D Systems ucamiii came
 Radio |  
 PCB+pin header, electronic components, Arathane conformal coat | 42.8
 Power |  
-See separate document: "BoM - EnduroSat - SilverSat" | 250.5
+EnduroSat EPS 1 | 250.5
 
 </google-sheets-html-origin>
+
+Total Mass: 898.1 g
