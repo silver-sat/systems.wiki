@@ -12,4 +12,5 @@ We assumed that doppler compensation would be added later via a third party soft
 The proof-of-concept demonstration proceeds as follows:
 1. A suitable image is selected.
 2. The SSDV image packets are generated on the Satellite's RPi.  The selected image is encoded using the ssdv image processing software available here: [ssdv](https://github.com/fsphil/ssdv).  We used the Silversat Radio Club's group callsign (KC3VVW), and 0 for the ID.  Packet sizes were limited to 195 bytes.  We also encoded with no FEC, and left the jpeg quality level at the default (4).
-3. Using a small Python script 
+3. Using a small Python script was created ([ssdv_test](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/ssdv_test.py)) which pushes the packets created in step 2 through the payload serial port.
+4. Using the provided gnu radio companion flow 
