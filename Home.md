@@ -1,6 +1,8 @@
 Welcome to the systems wiki!
 1. Concept of Operations
-    1. Day in the Life of Silversat
+    1. [Day in the Life](/silver-sat/systems/wiki/Day-in-the-Life)
+    1. [Slow Scan Digital Video](/silver-sat/systems/wiki/SSDV)
+
 1. [System Architecture](/silver-sat/systems/wiki/System-Architecture)
     1. [Satellite](/silver-sat/systems/wiki/Satellite)
         1. Avionics
