@@ -4,3 +4,4 @@ Since the IL2P protocol provides RS(255,239) encoding, the FEC bytes were not in
 
 # Proof of Concept System and Results
 We assembled a proof of concept system using the configuration shown below:
+![Screenshot 2024-10-28 140642](https://github.com/user-attachments/assets/cb18865a-cdb0-44c3-ba2a-090aa4b46249)
