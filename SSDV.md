@@ -14,7 +14,7 @@ The proof-of-concept demonstration proceeds as follows:
 
 ![256px-Cardigan_Welsh_Corgi_Face](https://github.com/user-attachments/assets/a146d0bd-7342-4f9a-9b2e-4d39633ec979)
 
-2. The SSDV image packets are generated on the Satellite's RPi.  The selected image is encoded using the ssdv image processing software available here: [ssdv](https://github.com/fsphil/ssdv).  We used the Silversat Radio Club's group callsign (KC3VVW), and 0 for the ID.  Packet sizes were limited to 195 bytes.  We also encoded with no FEC, and left the jpeg quality level at the default (4).
+2. The SSDV image packets are generated on the Satellite's RPi.  The selected image is encoded using the ssdv image processing software available here: [ssdv](https://github.com/fsphil/ssdv).  We used the Silversat Radio Club's group callsign (KC3VVW), and 0 for the ID.  Packet sizes were limited to 195 bytes.  We also encoded with no FEC, and left the jpeg quality level at the default (4). Example command:
 
 `./ssdv -e -c KC3VVW -i 0 -l 195 -n ../Downloads/256px-Cardigan_Welsh_Corgi_Face.jpeg output.bin`
 
@@ -32,7 +32,9 @@ The delay was set to account for the limitations of the receiver and Raspberry P
 7. The received packets are IL2P encoded.  They also contain the one byte "command" field used by the Radio to route packets to the appropriate endpoint.  They are always 0x00 indicating that they are bound for the Ground Station data port.  
 A [second python script](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/main.py) was created to identify the sent packet boundaries, and then decode, correct or tag bad IL2P packets, and then write the corrected payload packets to a file.
 
-8. With that complete, the file is ready for processing by the ssdv software we used in step 2.  This will create the recovered jpg.
+8. With that complete, the file is ready for processing by the ssdv software we used in step 2.  This will create the recovered jpg.  Example command:
+
+`./ssdv -d -l 195 ~/RadioSoftware/received_packets.bin output.jpeg`
 
 ![output](https://github.com/user-attachments/assets/9bb4497d-9af1-4ec6-b0af-7190ed3c167b)
 
