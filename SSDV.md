@@ -10,11 +10,13 @@ The right side represents a configuration that an amateur radio operator could r
 We assumed that doppler compensation would be added later via a third party software tie-in, such as gpredict.
 
 The proof-of-concept demonstration proceeds as follows:
-1. A suitable image is selected.
+1. A suitable image is selected.  Our mentor likes Corgis...
+
+![256px-Cardigan_Welsh_Corgi_Face](https://github.com/user-attachments/assets/a146d0bd-7342-4f9a-9b2e-4d39633ec979)
 
 2. The SSDV image packets are generated on the Satellite's RPi.  The selected image is encoded using the ssdv image processing software available here: [ssdv](https://github.com/fsphil/ssdv).  We used the Silversat Radio Club's group callsign (KC3VVW), and 0 for the ID.  Packet sizes were limited to 195 bytes.  We also encoded with no FEC, and left the jpeg quality level at the default (4).
 
-`./ssdv -e -c KC3VVW -i 0 -l 195 -n ../Downloads/256px-Cardigan_Welsh_Corgi_Face.jpeg ~/output.bin`
+`./ssdv -e -c KC3VVW -i 0 -l 195 -n ../Downloads/256px-Cardigan_Welsh_Corgi_Face.jpeg output.bin`
 
 The selected file is 12732 bytes.  37 packets were created.  A complete file transfer should take 37*1.4 seconds = 51.8 seconds (less than 1 minute)
 
@@ -22,10 +24,16 @@ The selected file is 12732 bytes.  37 packets were created.  A complete file tra
 
 4. Using the provided gnu radio companion flow ([silversat receiver](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/silversat_receive.grc), set the output file block to an appropriate location and start the flowgraph.  
 
-5. Run the Python program from step 3.  The Python script will begin sending out packets with 1.3 seconds of delay between packets.  The delay was set to account for the limitations of the receiver and Raspberry Pi.  This will require more investigation, but may be due to the size of the buffers in the PLUTO SDR block.
+5. Run the Python program from step 3.  The Python script will begin sending out packets with 1.3 seconds of delay between packets.  
+The delay was set to account for the limitations of the receiver and Raspberry Pi.  This will require more investigation, but may be due to the size of the buffers in the PLUTO SDR block.
 
 6. When the packets were done transmitting, we verified that something was received by looking at the file size of the file identified in step 4.
 
-7. The received packets are IL2P encoded.  They also contain the one byte "command" field used by the Radio to route packets to the appropriate endpoint.  For this exercise they are always 0x00.  A [second python script](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/main.py) was created to identify the sent packet boundaries, and then decode, correct or tag bad IL2P packets, and then write the corrected payload packets to a file.
+7. The received packets are IL2P encoded.  They also contain the one byte "command" field used by the Radio to route packets to the appropriate endpoint.  They are always 0x00 indicating that they are bound for the Ground Station data port.  
+A [second python script](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/main.py) was created to identify the sent packet boundaries, and then decode, correct or tag bad IL2P packets, and then write the corrected payload packets to a file.
 
 8. With that complete, the file is ready for processing by the ssdv software we used in step 2.  This will create the recovered jpg.
+
+![output](https://github.com/user-attachments/assets/9bb4497d-9af1-4ec6-b0af-7190ed3c167b)
+
+The receiver is consistently dropping the first packet, but then is pretty good about receiving subsequent ones.  This needs more investigation or we could repeat the first packet, but this is really a receiver issue.  I suspect there's a loop settling in the Pluto with a very long time constant.
