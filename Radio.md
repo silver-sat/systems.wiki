@@ -48,7 +48,7 @@ _Endpoint_ - refers to either Payload or Avionics, or the Ground Station compute
 _IL2P - Improved Layer 2 Protocol_ - “IL2P is a Layer 2 packet format that incorporates Forward Error Correction (FEC), packet-synchronous scrambling, and efficient encoding of variable-length packets for narrow-band digital data links.”  Silversat uses IL2P, tunneled through AX5043 framing.  The AX5043 framing allows us to use the packet logic.
 A typical IL2P enabled frame will look like:
 
-AX5043 Preamble + AX5043 Frame Sync + Length byte + KISS Command Byte + IL2P Frame Sync + IL2P Header + IL2P Header Parity + IL2P Payload + IL2P Payload Parity + IL2P CRC (Hamming encoded)
+`AX5043 Preamble + AX5043 Frame Sync + Length byte + KISS Command Byte + IL2P Frame Sync + IL2P Header + IL2P Header Parity + IL2P Payload + IL2P Payload Parity + IL2P CRC (Hamming encoded)`
 
 IL2P uses NRZ encoding, with no HDLC bit-stuffing.  In the AX5043 this requires “Raw, Pattern Match” framing.  The AX5043 automatic CRC checking is disabled.  
 
@@ -92,6 +92,20 @@ Radio Serial0 settings | 19200, N, 8, 1 |
 </div><!--EndFragment-->
 </body>
 </html>
+
+## IL2P Implementation
+Silversat is using IL2P in two different mission scenarios.  In all modes we are exclusively using UI packets.  In the SSDV mode there is no specific receiving station and the packet size is fixed (195 bytes), so we can use a fixed header format.  
+
+In our Comms mode (talking to the ground station) we have implemented a point to point link.  However we do have variable sized packets.  So the IL2P header needs to be reconstructed on a packet by packet basis.  
+
+In both modes we use our club callsign for the Source and Destination.  We are calling the satellite SSID 0 and the Ground Station SSID 1.  This allows us to create a 'base IL2P header' that is modified based on the size of the packet being sent.  
+
+![Screenshot 2024-10-28 194402](https://github.com/user-attachments/assets/523c017c-96e0-4b62-83b1-afa6e4e37406)
+
+IL2P calculates the CRC using the originating AX.25 packet.  We construct an AX.25 header that is equivalent to our stored IL2P base header, and use that to calculate the packet CRC.  
+
+Some details in the IL2P are missing.  The only things we had to go by to verify our understanding were the examples in both versions (v0.6 and v0.4) of the IL2P spec.  v0.4 was particularly helpful because it included the packet state at different points in the calculation.
+The generator (primitive element) for the IL2P RS codec is 1 (in the satellite code, derived from Direwolf) and 2 when using the reedsolo python library.  The CCITT CRC uses the "FFFF" version (figuring this out was not easy).  It was also unclear what fields the CRC was calculated over, but we used the AX.25 header and unscrambled payload data.  
 
 ## Contact time estimates from STK simulation
 ![Contact_Time](https://user-images.githubusercontent.com/64690557/226425949-37698390-8a7c-4d5c-8a2d-68c0e1ae7c88.jpg)
