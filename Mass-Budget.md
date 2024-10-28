@@ -10,14 +10,14 @@ Magnets | Standex Meder - Alnico500 2.5 X 12.7 MM | 11 | 0.48 | 5.28
 Hysteresis material | Co-NETIC 0.152mm x 0.575cmx2.5xm | 8 | 0.19 | 1.50
 Radio - Antenna Coax | RG-316: CINCH - 415-0033-MM150 | 1 | 6.30 | 6.30
 Antenna DC Cabling | MOLEX - 0151320601 Cable Assy PICOLOCK 6 Circuit | 1 | 2.40 | 2.40
-Solar Cell Cabling | MOLEX - 0151340401 Cable Assy PICOBLADE 4 Circuit | 7 | 0.80 | 5.60
+Solar Cell Cabling | MOLEX - 0151340401 Cable Assy PICOBLADE 4 Circuit | 7 | 1.43 | 10.01
 RBF Cable | MOLEX - 0151340201 Cable Assy PICOBLADE 2 Circuit | 1 | 0.40 | 0.40
 Glue for magnetics and striping | Scotchweld 2216 Gray Epoxy | 1 | 5.00 | 5.00
 Fasteners | 304 Stainless steel | 1 | 6.40 | 6.40
 **Solar Panels and Antenna** |   |   |   |  
 Antenna, UHF+1U Z Solar Panel, EnduroSat | Aluminum 6082, PCB+pin header, electronic components, UTJ Solar Cells | 1 | 108.60 | 108.60
-Solar Panel, 1U X/Y, EnduroSat | PCB+pin header, electronic components, UTJ Solar Cell | 2 | 43.00 | 86.00
-Solar Panel, 1U X/Y with RBF, EnduroSat | PCB+pin header, electronic components, UTJ Solar Cell | 2 | 44.00 | 88.00
+Solar Panel, 1U X/Y, EnduroSat | PCB+pin header, electronic components, UTJ Solar Cell | 2 | 41.90 | 83.80
+Solar Panel, 1U X/Y with RBF, EnduroSat | PCB+pin header, electronic components, UTJ Solar Cell | 2 | 42.90 | 85.80
 **Avionics** |   |   |   |  
 Avionics Board, SilverSat | PCB+pin header, electronic components, Arathane conformal coat | 1 | 49.20 | 49.20
 Avionics IMU | PCB+pin header, electronic components: Adafruit MPU-6050 | 1 | 1.80 | 1.80
@@ -30,6 +30,6 @@ Radio Board, SilverSat | PCB+pin header, electronic components, Arathane conform
 **Power** |   |   |   |  
 EPS 1, EnduroSat |   | 1 | 250.50 | 250.50
   |   |   |   |  
-  |   | **Total Mass**  |   | **882.78**
+  |   | **Total Mass**  |   | **882.79**
 
 </google-sheets-html-origin>
