@@ -94,7 +94,7 @@ Radio Serial0 settings | 19200, N, 8, 1 |
 </html>
 
 ## IL2P Implementation
-Silversat is using IL2P in two different mission scenarios.  In all modes we are exclusively using UI packets.  In the SSDV mode there is no specific receiving station and the packet size is fixed (195 bytes), so we can use a fixed header format.  
+Silversat is using IL2P in two different mission scenarios.  In both modes we are exclusively using UI packets.  In the SSDV mode there is no specific receiving station and the packet size is fixed (195 bytes), so we can use a fixed header format.  
 
 In our Comms mode (talking to the ground station) we have implemented a point to point link.  However we do have variable sized packets.  So the IL2P header needs to be reconstructed on a packet by packet basis.  
 
