@@ -15,10 +15,10 @@
 | Transmitter                                    | @satellite | @ground    |
 | Satellite Transmitter Power (W)                | 0.80       | 50.00      |
 | Transmitter Output Power (dBm)                 | 29.03      | 46.99      |
-| Line Losses Tx to Antenna (dB)                 | \-0.76     | \-5.46     |
-| Tx Power to Antenna (dBm)                      | 28.27      | 41.53      |
+| Line Losses Tx to Antenna (dB)                 | \-01.10     | \-5.46     |
+| Tx Power to Antenna (dBm)                      | 28.00      | 41.53      |
 | Antenna Gain (dBi)                             | 0.00       | 15.50      |
-| EIRP (dBm)                                     | 28.27      | 57.03      |
+| EIRP (dBm)                                     | 28.00      | 57.03      |
 |                                                |            |            |
 | Path                                           |            |            |
 | Path Loss (dB)                                 | \-148.70   | \-148.70   |
@@ -26,7 +26,7 @@
 | Polarization Loss                              | \-0.50     | \-0.20     |
 | Atmospheric Gas Loss                           | \-1.10     | \-1.10     |
 | Ionospheric Loss                               | \-0.80     | \-0.40     |
-| Isotropic Received Power (dBm)                 | \-123.13   | \-93.67    |
+| Isotropic Received Power (dBm)                 | \-123.40   | \-93.67    |
 |                                                |            |            |
 | Receiver                                       |            |            |
 | Ground Pointing Loss (dB)                      | \-0.60     | \-0.60     |
@@ -49,20 +49,20 @@
 | Total System Noise Power Density (dBm/Hz)      | \-174.48   | \-169.60   |
 |                                                |            |            |
 | Link Margin:                                   |            |            |
-| Received Power / Noise Density Ratio (dBHz)    | 63.34      | 74.67      |
+| Received Power / Noise Density Ratio (dBHz)    | 63.07      | 74.67      |
 | dB Data Rate (dBbps)                           | 39.82      | 39.82      |
 | Received Eb/N0 (dB)                            | 23.52      | 34.84      |
 | Required Eb/N0 (dB) (10e-7 BER)                | 12.20      | 12.20      |
 | Implementation Loss (dB) (estimated)           | 1.00       | 1.00       |
-| Margin (dB) (Eb/No method)                     | 10.32      | 21.64      |
+| Margin (dB) (Eb/No method)                     | 10.05      | 21.64      |
 |                                                |            |            |
-| Signal power at LNA input                      | \-111.13   | \-94.93    |
+| Signal power at LNA input                      | \-111.40   | \-94.93    |
 | Receiver Bandwidth (Hz)                        | 16,032.00  | 16,032.00  |
 | BW (dB)                                        | 42.05      | 42.05      |
 | Receiver Noise Power (dBm)                     | \-132.43   | \-127.55   |
-| SNR at Receiver                                | 21.29      | 32.62      |
+| SNR at Receiver                                | 21.02      | 32.62      |
 | Required SNR                                   | 13.20      | 13.20      |
-| Margin (dB) (SNR method)                       | 8.09       | 19.42      |
+| Margin (dB) (SNR method)                       | 7.82       | 19.42      |
 
 <!--EndFragment-->
 </body>
