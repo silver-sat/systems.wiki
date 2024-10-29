@@ -30,7 +30,9 @@ The delay was set to account for the limitations of the receiver and Raspberry P
 6. When the packets were done transmitting, we verified that something was received by looking at the file size of the file identified in step 4.
 
 7. The received packets are IL2P encoded.  They also contain the one byte "command" field used by the Radio to route packets to the appropriate endpoint.  They are always 0x00 indicating that they are bound for the Ground Station data port.  
-A [second python script](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/main.py) was created to identify the sent packet boundaries, and then decode, correct or tag bad IL2P packets, and then write the corrected payload packets to a file.
+A [second python script](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/il2p_parser.py) was created to identify the sent packet boundaries, and then decode, correct or tag bad IL2P packets, and then write the corrected payload packets to a file.
+
+`python3 il2p_parser.py -i "input_file" -o "output_file"`
 
 8. With that complete, the file is ready for processing by the ssdv software we used in step 2.  This will create the recovered jpg.  Example command:
 
