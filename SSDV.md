@@ -40,4 +40,4 @@ A [second python script](https://github.com/silver-sat/Radio_Software/blob/main/
 
 ![output](https://github.com/user-attachments/assets/9bb4497d-9af1-4ec6-b0af-7190ed3c167b)
 
-The receiver is consistently dropping the first packet, but is pretty good about receiving subsequent ones.  This needs more investigation (or we could repeat the first packet, but this is really a receiver issue).  It seems to be an issue with writing out the file, since single packet commands, such as "send callsign" are captured and written out without issue.
+The receiver was consistently dropping the first packet, but that turned out to be a bug in my send script (you actually have to send the file if you want to receive it!).  Commands such as "send callsign" are also captured and written out without issue.
