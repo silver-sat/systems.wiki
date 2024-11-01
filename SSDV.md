@@ -29,6 +29,8 @@ Alternatively, if you have a Silversat Ground Radio, you can simply capture the 
 
 `python3 ssdv_file_capture.py -o ~/capture.bin`
 
+Also note that you may have to modify rc.local on the Raspberry Pi (on the Ground radio) to disable tncattach.
+
 5. Run the Python program from step 3.  The Python script will begin sending out packets with 1.3 seconds of delay between packets.  
 The delay was set to account for the limitations of the receiver and Raspberry Pi.  This will require more investigation, but may be due to the size of the buffers in the PLUTO SDR block.
 
