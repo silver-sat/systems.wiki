@@ -25,17 +25,18 @@ The selected file is 12732 bytes.  37 packets were created.  A complete file tra
 4. Using the provided gnu radio companion flow ([silversat receiver](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/silversat_receive.grc)), set the output file block to an appropriate location and start the flowgraph. 
 [Flowgraph pdf](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/silversat_receive.pdf)
 
-Alternatively, if you have a Silversat Ground Radio, you can simply capture the packets using this script [SSDV_File_Capture](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/ssdv_file_capture.py).  Use the following command (assumes capture to filename capture.bin in your home directory:
+Alternatively, if you have a Silversat Ground Radio, you can simply capture the packets using this script [SSDV_File_Capture](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/ssdv_file_capture.py).  Use the following command (captures to capture.bin in your home directory):
 
 `python3 ssdv_file_capture.py -o ~/capture.bin`
 
 5. Run the Python program from step 3.  The Python script will begin sending out packets with 1.3 seconds of delay between packets.  
 The delay was set to account for the limitations of the receiver and Raspberry Pi.  This will require more investigation, but may be due to the size of the buffers in the PLUTO SDR block.
 
-6. When the packets were done transmitting, we verified that something was received by looking at the file size of the file identified in step 4.
+6. When the packets were done transmitting, look at the file size of the file identified in step 4 to verify something was received.
 
-7. The received packets are IL2P encoded.  They also contain the one byte "command" field used by the Radio to route packets to the appropriate endpoint.  They are always 0x00 indicating that they are bound for the Ground Station data port.  
-A [second python script](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/il2p_parser.py) was created to identify the sent packet boundaries, and then decode, correct or tag bad IL2P packets, and then write the corrected payload packets to a file.
+7. The received packets are IL2P encoded.  They also contain the one byte "command" field used by the Radio to route packets to the appropriate endpoint.  The command field is always 0x00 indicating that they are bound for the Ground Station data port.  
+
+The following: [il2p parser for gnu radio](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/il2p_parser.py) was created to identify the sent packet boundaries, and then decode, correct or tag bad IL2P packets, and then write the corrected payload packets to a file.
 
 `python3 il2p_parser.py -i "input_file" -o "output_file"`
 
@@ -45,4 +46,4 @@ A [second python script](https://github.com/silver-sat/Radio_Software/blob/main/
 
 ![output](https://github.com/user-attachments/assets/9bb4497d-9af1-4ec6-b0af-7190ed3c167b)
 
-The receiver was consistently dropping the first packet, but that turned out to be a bug in my send script (you actually have to send the file if you want to receive it!).  Commands such as "send callsign" are also captured and written out without issue.
+The receiver was consistently dropping the first packet, but that turned out to be a bug in my send script (you actually have to send the file if you want to receive it!).  The gnu radio setup is not limited to ssdv image packets.  Silversat commands such as "send callsign" are also captured and written out without issue.
