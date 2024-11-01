@@ -25,6 +25,10 @@ The selected file is 12732 bytes.  37 packets were created.  A complete file tra
 4. Using the provided gnu radio companion flow ([silversat receiver](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/silversat_receive.grc)), set the output file block to an appropriate location and start the flowgraph. 
 [Flowgraph pdf](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/silversat_receive.pdf)
 
+Alternatively, if you have a Silversat Ground Radio, you can simply capture the packets using this script [SSDV_File_Capture](https://github.com/silver-sat/Radio_Software/blob/main/gnuradio/ssdv_file_capture.py).  Use the following command (assumes capture to filename capture.bin in your home directory:
+
+`python3 ssdv_file_capture.py -o ~/capture.bin`
+
 5. Run the Python program from step 3.  The Python script will begin sending out packets with 1.3 seconds of delay between packets.  
 The delay was set to account for the limitations of the receiver and Raspberry Pi.  This will require more investigation, but may be due to the size of the buffers in the PLUTO SDR block.
 
