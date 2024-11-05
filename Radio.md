@@ -98,14 +98,18 @@ Silversat is using IL2P in two different mission scenarios.  In both modes we ar
 
 In our Comms mode (talking to the ground station) we have implemented a point to point link.  However we do have variable sized packets.  So the IL2P header needs to be reconstructed on a packet by packet basis.  
 
-In both modes we use our club callsign for the Source and Destination.  We are calling the satellite SSID 0 and the Ground Station SSID 1.  This allows us to create a 'base IL2P header' that is modified based on the size of the packet being sent.  
-
-![Screenshot 2024-10-28 194402](https://github.com/user-attachments/assets/523c017c-96e0-4b62-83b1-afa6e4e37406)
+In both modes we use our club callsign for the Source and Destination.  We are calling the satellite SSID 0 and the Ground Station SSID 1.  This allows us to create a 'base IL2P header' that is modified based on the size of the packet being sent.
+  
+![image](https://github.com/user-attachments/assets/91368384-120d-4487-b335-509a2db85463)
 
 IL2P calculates the CRC using the originating AX.25 packet.  We construct an AX.25 header that is equivalent to our stored IL2P base header, and use that to calculate the packet CRC.  
 
 Some details in the IL2P are missing.  The only things we had to go by to verify our understanding were the examples in both versions (v0.6 and v0.4) of the IL2P spec.  v0.4 was particularly helpful because it included the packet state at different points in the calculation.
-The generator (primitive element) for the IL2P RS codec is 1 (in the satellite code, derived from Direwolf) and 2 when using the reedsolo python library.  The CCITT CRC uses the "FFFF" version (figuring this out was not easy).  It was also unclear what fields the CRC was calculated over, but we used the AX.25 header and unscrambled payload data.  
+The generator (primitive element) for the IL2P RS codec is 1 (in the satellite code, derived from Direwolf) and 2 when using the reedsolo python library.  The CCITT CRC uses the "FFFF" version, with REVIN and REVOUT True (X.25 style) (figuring this out was not easy).  It was also unclear what fields the CRC was calculated over, but we used the AX.25 header and unscrambled payload data.  The "Reserved" bit is not discussed in the IL2P document either (other than saying it's reserved), but based on testing with a NinoTNC, it needs to be set to "1".  
+
+We have managed to successfully send packets to a NinoTNC using a direct hardwired connection between the AX5043 (on the DATA pin) to the NinoTNC input (suitably divided down, with the input amplifier set to 1 via the SIGNALS switches (at 9600 and 4800 baud).  Communication between our test radios is unaffected.  We also were able to verify that our extra 'AX5043' fields do not affect the IL2P layer.  
+
+The next step is to complete the 'prototypical amateur setup' using a YAESU FT-991 radio. 
 
 ## Contact time estimates from STK simulation
 ![Contact_Time](https://user-images.githubusercontent.com/64690557/226425949-37698390-8a7c-4d5c-8a2d-68c0e1ae7c88.jpg)
