@@ -1,5 +1,6 @@
 Welcome to the systems wiki!
 1. Concept of Operations
+    1. [Beacon]
     1. [Day in the Life](/silver-sat/systems/wiki/Day-in-the-Life)
     1. [Slow Scan Digital Video](/silver-sat/systems/wiki/SSDV)
 
