@@ -1,11 +1,11 @@
 The SilverSat beacon is a Morse code message sent at 16 wpm, at a commandable repeat time. Nominally, the beacon will transmit every 3 minutes.  The beacon will be commanded off when the ground station in Maryland is in contact with the satellite. The beacon is also turned off when the satellite is in SSDV mode.
 
-The beacon consists of the satellite's call sign (WP2XGW) followed by four characters which give basic status of the four major subsystems:
+The beacon consists of the satellite's call sign (WP2XGW) followed by four characters which give basic status of the four major subsystems: Power, Avionics, Payload and Radio. The key for these characters is below. The Payload character indicates the last action performed by the payload. The Radio character indicates the noise level the radio is currently measuring on the uplink, and whether the radio board has been reset.
 
-WP2XGW <Power> <Avionics> <Payload> <Radio>
+**Beacon format: WP2XGW Power Avionics Payload Radio**
 
-| Power | | Avionics | | Payload | | Radio | |
-|---|---|---|---|---|---|---|---|---|
+| Char | Power  | Char | Avionics  |Char | Payload | Char | Radio |
+|---|---|---|---|---|---|---|---|
 | S | Full Charge >4.1V | E | Everything OK | E | None | E | S-1 |
 | E | Good >3.9V | S | Unknown Time | I | Comms Session, less than 1 minute | I | S-2 |
 | I | Fair >3.7V | A | FRAM Init Error | V | Comms Session 1-2 minutes | S | S-3 |
