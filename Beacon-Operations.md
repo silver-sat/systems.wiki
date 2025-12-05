@@ -6,24 +6,24 @@ The beacon consists of the satellite's call sign (WP2XGW) followed by four chara
 
 | Char | Power  | Char | Avionics  |Char | Payload | Char | Radio |
 |---|---|---|---|---|---|---|---|
-| S | Full Charge >4.1V | E | Everything OK | E | None | E | S-1 |
-| E | Good >3.9V | S | Unknown Time | I | Comms Session, less than 1 minute | I | S-2 |
-| I | Fair >3.7V | A | FRAM Init Error | V | Comms Session 1-2 minutes | S | S-3 |
-| T | Poor < 3.7V | H | Antenna Deployment Error | W | Comms Session 2-3 minutes | T | S-4 |
-| A | Unknown State | N | IMU Initialization Error | L | Comms Session 3-4 minutes | N | S-5 |
-|  |   | U | Radio Connection Error | 5 | Comms Session 4-5 minutes | A | S-6 |
-|  |   | I | Spacecraft Tumbling | A | Comms Session 5-6 minutes | H | S-7 |
-|  |   | D | RTC Initialization Error | H | Comms Session 6-7 minutes | D | S-8 |
-|  |   | R | Power Initialization Error | M | Comms Session 7-8 minutes | R | S-9 and above |
-|  |   | T | Watchdog Reset | 4 | Comms Session 8-9 minutes | U | S-1 + Reset |
-|  |   | 5 | Unknown State | 6 | Comms Session 9-10 minutes | 5 | S-2 + Reset |
-|  |   |   |   | C | Communicate_Timeout | B | S-3 + Reset |
-|  |   |   |   | B | Photo Session, less than 1 minute | V | S-4 + Reset |
-|  |   |   |   | S | Photo Session 1-2 minutes | F | S-5 + Reset |
-|  |   |   |   | T | Photo Session 2-3 minutes | L | S-6 + Reset |
-|  |   |   |   | N | Photo Session 3-4 minutes | M | S-7 + Reset |
-|  |   |   |   | R | Photo Session 4-5 minutes | 4 | S-8 + Reset |
-|  |   |   |   | U | Photo Session 5-6 minutes | G | S-9 + Reset |
+| S | Full Charge >4.1V | E | Everything OK | E | None | E | S-0 |
+| E | Good >3.9V | S | Unknown Time | I | Comms Session, less than 1 minute | I | S-1 |
+| I | Fair >3.7V | A | FRAM Init Error | V | Comms Session 1-2 minutes | S | S-2 |
+| T | Poor < 3.7V | H | Antenna Deployment Error | W | Comms Session 2-3 minutes | T | S-3 |
+| A | Unknown State | N | IMU Initialization Error | L | Comms Session 3-4 minutes | N | S-4 |
+|  |   | U | Radio Connection Error | 5 | Comms Session 4-5 minutes | A | S-5 |
+|  |   | I | Spacecraft Tumbling | A | Comms Session 5-6 minutes | H | S-6 |
+|  |   | D | RTC Initialization Error | H | Comms Session 6-7 minutes | D | S-7 |
+|  |   | R | Power Initialization Error | M | Comms Session 7-8 minutes | R | S-8 |
+|  |   | T | Watchdog Reset | 4 | Comms Session 8-9 minutes | U | S-9 and Above |
+|  |   | 5 | Unknown State | 6 | Comms Session 9-10 minutes | 5 | S-1 + Reset |
+|  |   |   |   | C | Communicate_Timeout | B | S-2 + Reset |
+|  |   |   |   | B | Photo Session, less than 1 minute | V | S-3 + Reset |
+|  |   |   |   | S | Photo Session 1-2 minutes | F | S-4 + Reset |
+|  |   |   |   | T | Photo Session 2-3 minutes | L | S-5 + Reset |
+|  |   |   |   | N | Photo Session 3-4 minutes | M | S-6 + Reset |
+|  |   |   |   | R | Photo Session 4-5 minutes | 4 | S-7 + Reset |
+|  |   |   |   | U | Photo Session 5-6 minutes | G | S-8 + Reset |
 |  |   |   |   | D | Photo Session 6-7 minutes |   |   |
 |  |   |   |   | F | Photo Session 7-8 minutes |   |   |
 |  |   |   |   | G | Photo Session 8-9 minutes |   |   |
